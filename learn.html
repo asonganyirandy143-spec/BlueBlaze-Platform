@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lessons | BlueBlaze Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BlueBlaze Lessons</h1>
+  <p>Learn coding interactively!</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="practice.html">Practice</a>
+  <a href="contact.html">Contact</a>
+  <a href="#" id="logoutBtn">Logout</a>
+</nav>
+
+<main>
+  <!-- Search Bar -->
+  <input type="text" id="lessonSearch" placeholder="Search lessons..." onkeyup="searchLessons()">
+
+  <!-- Lesson Menu -->
+  <div class="lesson-menu">
+    <button onclick="showLesson('HTML Basics')">HTML Basics</button>
+    <button onclick="showLesson('CSS Basics')">CSS Basics</button>
+    <button onclick="showLesson('JavaScript Basics')">JavaScript Basics</button>
+  </div>
+
+  <!-- Lesson Content -->
+  <h2 id="lessonTitle">Select a lesson to begin</h2>
+  <p id="lessonContent">Your lesson content will appear here.</p>
+
+  <!-- Try it yourself editor -->
+  <h3>Try it yourself:</h3>
+  <textarea id="codeEditor" rows="8" cols="50">
+<!-- Type your code here -->
+</textarea>
+  <br>
+  <button onclick="practiceLesson()">Practice This Lesson</button>
+  <button onclick="runCode()">Run Code</button>
+
+  <h4>Output:</h4>
+  <iframe id="output" style="width:100%; height:150px; border:1px solid #000;"></iframe>
+
+  <!-- Code Helper AI -->
+  <h3>Code Helper AI 🤖</h3>
+  <input type="text" id="aiInput" placeholder="Ask

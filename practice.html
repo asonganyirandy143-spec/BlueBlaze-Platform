@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practice | BlueBlaze Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <!-- Pyodide for running Python -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Practice Coding</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="learn.html">Lessons</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" id="logoutBtn">Logout</a>
+</nav>
+
+<main>
+  <!-- Code Editor -->
+  <h3>HTML / JavaScript Practice</h3>
+  <textarea id="practiceEditor" rows="10" cols="60">
+<!-- Your lesson code will appear here -->
+  </textarea>
+  <br>
+  <button onclick="runPracticeCode()">Run HTML/JS</button>
+
+  <h4>Output:</h4>
+  <iframe id="practiceOutput" style="width:100%; height:200px; border:1px solid #000;"></iframe>
+
+  <!-- Python Practice -->
+  <h3>Python Practice 🐍</h3>
+  <textarea id="pythonCode" rows="8" cols="60">
+# Type Python code here
+print("Hello BlueBlaze!")
+  </textarea>
+  <br>
+  <button onclick="runPython()">Run Python</button>
+  <pre id="pythonOutput"></pre>
+</main>
+
+<footer>
+  <p>© 2026 BlueBlaze Platform</p>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  // Ensure login
+  if (localStorage.getItem('loggedIn') !== 'true') {
+    window.location.href = 'login.html';
+  }
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('loggedIn');
+    localStorage.removeItem('username');
+    window.location.href = 'login.html';
+  });
+
+  // Load lesson code from learn.html
+  const savedCode = localStorage.getItem("practiceCode");
+  if (savedCode) {
+    document.getElementById('practiceEditor').value = savedCode;
+  }
+
+  // Run HTML/JS code
+  function runPracticeCode() {
+    const code = document.getElementById('practiceEditor').value;
+    const output = document.getElementById('practiceOutput').contentWindow.document;
+    output.open();
+    output.write(code);
+    output.close();
+  }
+
+  // Python using Pyodide
+  let pyodideReady = false;
+  let pyodide;
+  async function loadPyodideAsync() {
+    pyodide = await loadPyodide();
+    pyodideReady = true;
+  }
+  loadPyodideAsync();
+
+  async function runPython() {
+    if (!pyodideReady) {
+      alert("Python is still loading, wait a few seconds!");
+      return;
+    }
+    const code = document.getElementById("pythonCode").value;
+    try {
+      const output = await pyodide.runPythonAsync(code);
+      document.getElementById("pythonOutput").textContent = output || "(No output)";
+    } catch (err) {
+      document.getElementById("pythonOutput").textContent = err;
+    }
+  }
+</script>
+
+</body>
+</html>
